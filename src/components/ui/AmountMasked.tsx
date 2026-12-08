@@ -38,9 +38,9 @@ export function AmountMasked({
   const sizes = {
     sm: 'text-[13px]',
     md: 'text-[15px]',
-    lg: 'text-[18px]',
-    xl: 'text-[24px]',
-    hero: 'text-[34px] sm:text-[44px] lg:text-[56px]',
+    lg: 'text-[clamp(1rem,2.4vw,1.2rem)]',
+    xl: 'text-[clamp(1.25rem,3vw,1.6rem)]',
+    hero: 'text-[clamp(1.85rem,4.6vw,3.15rem)]',
   } as const;
 
   const masked = ready && hidden;

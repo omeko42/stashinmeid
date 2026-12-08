@@ -325,13 +325,13 @@ export function SettingsTab({
         )}
       </div>
 
-      {/* Sub-menu berdasarkan Mode Pribadi vs Mode Admin (di mobile pindah ke BottomNav) */}
+      {/* Sub-menu berdasarkan Mode Pribadi vs Mode Admin (scroll horizontal halus di mobile, wrap rapi di desktop) */}
       {!adminMode ? (
         <>
           <div
             role="tablist"
             aria-label={tSettings('title')}
-            className="hidden flex-wrap gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-1 lg:flex"
+            className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-1 lg:flex-wrap lg:overflow-visible"
           >
             {personalTabs.map((tab) => {
               const active = personalSection === tab.id;
@@ -342,10 +342,10 @@ export function SettingsTab({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setPersonalSection(tab.id)}
-                  className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
+                  className={`flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-2 text-[12px] font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-[var(--surface-3)] text-[var(--text)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                      ? 'bg-[var(--surface-3)] text-[var(--text)] shadow-xs'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)]/70 hover:text-[var(--text)]'
                   }`}
                 >
                   {tab.icon}
@@ -574,7 +574,7 @@ export function SettingsTab({
           <div
             role="tablist"
             aria-label="Pengaturan Mode Admin"
-            className="hidden gap-1 overflow-x-auto rounded-xl border border-[var(--brand)]/35 bg-[var(--surface-1)] p-1 lg:flex"
+            className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl border border-[var(--brand)]/35 bg-[var(--surface-1)] p-1 lg:flex-wrap lg:overflow-visible"
           >
             {adminTabs.map((tab) => {
               const active = adminSection === tab.id;
@@ -689,9 +689,9 @@ function SettingRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] px-4 py-3.5 first:border-t-0">
+    <div className="flex flex-col gap-3 border-t border-[var(--line)] px-4 py-3.5 first:border-t-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 items-start gap-3">
-        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--text-muted)]">
+        <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text-muted)]">
           {icon}
         </div>
         <div className="min-w-0">
@@ -703,7 +703,7 @@ function SettingRow({
           )}
         </div>
       </div>
-      <div className="shrink-0">{children}</div>
+      <div className="shrink-0 self-start sm:self-center">{children}</div>
     </div>
   );
 }

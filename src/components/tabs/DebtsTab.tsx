@@ -443,56 +443,59 @@ export function DebtsTab({
               size="sm"
               variant="primary"
               icon={<Plus className="size-4" />}
+              title={tDebts('add')}
+              aria-label={tDebts('add')}
               onClick={() => {
                 setFormTab('info');
                 onToggleForm();
               }}
+              className="px-2.5 sm:px-3"
             >
-              {tDebts('add')}
+              <span className="hidden sm:inline">{tDebts('add')}</span>
             </Button>
           )}
         </div>
       </div>
 
-      {/* Ringkasan Pinjaman KPI */}
+      {/* Ringkasan Pinjaman KPI — Bento 2+1 di mobile, 3 kolom di tablet/desktop */}
       {debts.length > 0 && (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="card-interactive rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4">
-            <div className="flex items-center justify-between gap-2">
-              <Label>{tDebts('card.remainingLabel')}</Label>
-              <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--due-soft)] text-[var(--due)]">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+          <div className="card-interactive rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-3.5 sm:p-4">
+            <div className="flex items-center justify-between gap-1.5">
+              <Label className="truncate">{tDebts('card.remainingLabel')}</Label>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--due-soft)] text-[var(--due)]">
                 <Landmark className="size-3.5" aria-hidden />
               </span>
             </div>
-            <div className="mt-1.5">
+            <div className="mt-1.5 truncate">
               <Amount value={formatRp(totals.totalRemaining)} tone="due" size="lg" />
             </div>
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+            <p className="mt-1 truncate text-[10.5px] text-[var(--text-muted)] sm:text-[11px]">
               {totals.activeCount} {isEn ? 'active' : 'aktif'}
-              {totals.autoPayCount > 0 ? ` · ${totals.autoPayCount} auto-pay` : ''}
+              {totals.autoPayCount > 0 ? ` · ${totals.autoPayCount} auto` : ''}
               {totals.paidOffCount > 0
-                ? ` · ${totals.paidOffCount} ${isEn ? 'paid off' : 'lunas'}`
+                ? ` · ${totals.paidOffCount} ${isEn ? 'paid' : 'lunas'}`
                 : ''}
             </p>
           </div>
-          <div className="card-interactive rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4">
-            <div className="flex items-center justify-between gap-2">
-              <Label>{tDebts('card.installmentLabel')}</Label>
-              <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--out-soft)] text-[var(--out)]">
+          <div className="card-interactive rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-3.5 sm:p-4">
+            <div className="flex items-center justify-between gap-1.5">
+              <Label className="truncate">{tDebts('card.installmentLabel')}</Label>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--out-soft)] text-[var(--out)]">
                 <CalendarClock className="size-3.5" aria-hidden />
               </span>
             </div>
-            <div className="mt-1.5">
+            <div className="mt-1.5 truncate">
               <Amount value={formatRp(totals.totalMonthly)} size="lg" />
             </div>
-            <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-              {isEn ? 'Total monthly installment obligation' : 'Total kewajiban cicilan bulanan'}
+            <p className="mt-1 truncate text-[10.5px] text-[var(--text-muted)] sm:text-[11px]">
+              {isEn ? 'Monthly obligation' : 'Kewajiban bulanan'}
             </p>
           </div>
-          <div className="card-interactive rounded-xl border border-[var(--info)]/25 bg-[var(--info-soft)] p-4">
+          <div className="card-interactive col-span-2 rounded-2xl border border-[var(--info)]/25 bg-[var(--info-soft)] p-3.5 sm:col-span-1 sm:p-4">
             <div className="flex items-center justify-between gap-2">
-              <Label>{tDebts('simulator.savings')}</Label>
-              <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--surface-1)] text-[var(--info)]">
+              <Label className="truncate">{tDebts('simulator.savings')}</Label>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-1)] text-[var(--info)]">
                 <Calculator className="size-3.5" aria-hidden />
               </span>
             </div>
@@ -502,18 +505,18 @@ export function DebtsTab({
                 <button
                   type="button"
                   onClick={onClearSim}
-                  className="text-[11px] font-semibold text-[var(--info)] hover:underline"
+                  className="shrink-0 text-[11px] font-semibold text-[var(--info)] hover:underline"
                 >
                   {tDebts('simulator.clear')}
                 </button>
               )}
             </div>
-            <p className="tnum mt-1 truncate text-[11px] text-[var(--text-muted)]">
+            <p className="tnum mt-1 truncate text-[10.5px] text-[var(--text-muted)] sm:text-[11px]">
               {simStats.count > 0
                 ? `${simStats.count} ${isEn ? 'selected · Payoff' : 'dipilih · Lunasi'} ${formatRp(simStats.payoffNeeded)}`
                 : isEn
-                  ? 'Tick loans below to simulate payoff'
-                  : 'Centang pinjaman di bawah untuk simulasi lunas'}
+                  ? 'Tick loans to simulate'
+                  : 'Centang untuk simulasi'}
             </p>
           </div>
         </div>

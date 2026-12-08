@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Banknote, Landmark, Wallet } from 'lucide-react';
+import { ArrowLeftRight, Banknote, Landmark, PieChart, Wallet } from 'lucide-react';
 import { Segmented } from '@/components/ui/Segmented';
 import { Amount, Label } from '@/components/ui/Surface';
 import { BalanceVisibilityToggle } from '@/components/ui/BalanceVisibilityToggle';
@@ -98,34 +98,46 @@ export function SaldoTab({
     nonPhysical.length > 0 ? nonPhysical.length : nonPhysicalTotal !== 0 ? 1 : 0;
 
   const subOptions = [
-    { value: 'cashflow' as const, label: t('sub.cashflow') },
-    { value: 'budget' as const, label: t('sub.budget') },
-    { value: 'assets' as const, label: t('sub.assets') },
+    {
+      value: 'cashflow' as const,
+      label: t('sub.cashflow'),
+      icon: <ArrowLeftRight className="size-3.5" />,
+    },
+    {
+      value: 'budget' as const,
+      label: t('sub.budget'),
+      icon: <PieChart className="size-3.5" />,
+    },
+    {
+      value: 'assets' as const,
+      label: t('sub.assets'),
+      icon: <Wallet className="size-3.5" />,
+    },
   ];
 
   return (
-    <div className="space-y-5">
-      {/* Saldo tunai vs non-tunai */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className="space-y-4">
+      {/* Bento Saldo: 2+1 kompak di mobile (Total penuh di atas, Tunai & Non-Tunai sejajar di bawah), 3 kolom di tablet/desktop */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         <motion.section
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="hero-surface card-interactive rounded-xl border border-[var(--brand)]/30 bg-[var(--surface-1)] p-4"
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="hero-surface card-interactive col-span-2 rounded-2xl border border-[var(--brand)]/30 bg-[var(--surface-1)] p-4 sm:col-span-1"
         >
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <Label>{t('totalLabel')}</Label>
+            <div className="flex min-w-0 items-center gap-1.5">
+              <Label className="truncate">{t('totalLabel')}</Label>
               <BalanceVisibilityToggle />
             </div>
             <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-soft)] text-[var(--brand)]">
               <Wallet className="size-3.5" aria-hidden />
             </span>
           </div>
-          <div className="mt-1.5">
+          <div className="mt-1.5 truncate">
             <Amount value={formatRp(grandTotal)} size="lg" />
           </div>
-          <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+          <p className="mt-1 truncate text-[11px] text-[var(--text-muted)]">
             {t('totalHint', { currency: assets.primaryCurrency })}
           </p>
         </motion.section>
@@ -133,40 +145,50 @@ export function SaldoTab({
         <motion.section
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="card-interactive rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4"
+          transition={{ duration: 0.22, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
+          className="card-interactive rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-3.5 sm:p-4"
         >
-          <div className="flex items-center justify-between gap-2">
-            <Label>{t('physical')}</Label>
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--brand)]">
+          <div className="flex items-center justify-between gap-1.5">
+            <Label className="truncate">
+              <span className="sm:hidden">Tunai</span>
+              <span className="hidden sm:inline">{t('physical')}</span>
+            </Label>
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--due-soft)] text-[var(--due)]">
               <Banknote className="size-3.5" aria-hidden />
             </span>
           </div>
-          <div className="mt-1.5">
+          <div className="mt-1.5 truncate">
             <Amount value={formatRp(physicalTotal)} size="lg" />
           </div>
-          <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-            {t('physicalHint', { count: physicalCount })}
+          <p className="mt-1 truncate text-[10.5px] text-[var(--text-muted)] sm:text-[11px]">
+            <span className="sm:hidden">{physicalCount} dompet</span>
+            <span className="hidden sm:inline">{t('physicalHint', { count: physicalCount })}</span>
           </p>
         </motion.section>
 
         <motion.section
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="card-interactive rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4"
+          transition={{ duration: 0.22, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="card-interactive rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-3.5 sm:p-4"
         >
-          <div className="flex items-center justify-between gap-2">
-            <Label>{t('nonPhysical')}</Label>
+          <div className="flex items-center justify-between gap-1.5">
+            <Label className="truncate">
+              <span className="sm:hidden">Non-Tunai</span>
+              <span className="hidden sm:inline">{t('nonPhysical')}</span>
+            </Label>
             <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--info-soft)] text-[var(--info)]">
               <Landmark className="size-3.5" aria-hidden />
             </span>
           </div>
-          <div className="mt-1.5">
+          <div className="mt-1.5 truncate">
             <Amount value={formatRp(nonPhysicalTotal)} size="lg" />
           </div>
-          <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-            {t('nonPhysicalHint', { count: nonPhysicalCount })}
+          <p className="mt-1 truncate text-[10.5px] text-[var(--text-muted)] sm:text-[11px]">
+            <span className="sm:hidden">{nonPhysicalCount} dompet</span>
+            <span className="hidden sm:inline">
+              {t('nonPhysicalHint', { count: nonPhysicalCount })}
+            </span>
           </p>
         </motion.section>
       </div>

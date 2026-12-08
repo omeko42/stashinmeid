@@ -2297,27 +2297,36 @@ export default function DashboardClient({
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-[calc(5.75rem+env(safe-area-inset-bottom))] pt-5 lg:px-8 lg:pb-10 lg:pt-10">
           {isDemoMode && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--due)]/35 bg-[var(--due-soft)] px-4 py-3 text-[12px] text-[var(--text)]">
-              <span className="inline-flex items-center gap-2">
+            <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-[var(--due)]/30 bg-[var(--due-soft)] px-3 py-2 text-[12px] text-[var(--text)] sm:px-4 sm:py-2.5">
+              <span className="flex min-w-0 items-center gap-2">
                 <FlaskConical className="size-4 shrink-0 text-[var(--due)]" aria-hidden />
-                <span>
-                  <strong>{isEn ? 'Demo Mode' : 'Mode Demo'}</strong> ·{' '}
-                  {isEn
-                    ? 'Changes are temporary and reset automatically on reload.'
-                    : 'Perubahan hanya sementara dan kembali ke awal saat dimuat ulang.'}
+                <span className="truncate">
+                  <strong>{isEn ? 'Demo' : 'Demo'}</strong>
+                  <span className="hidden sm:inline">
+                    {' · '}
+                    {isEn
+                      ? 'Changes reset automatically on reload.'
+                      : 'Data sementara & reset saat dimuat ulang.'}
+                  </span>
                 </span>
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <Button
                   size="sm"
                   variant="secondary"
                   icon={<RotateCcw className="size-3.5" />}
                   onClick={handleResetDemo}
+                  title={isEn ? 'Reset demo data' : 'Reset data demo'}
+                  aria-label={isEn ? 'Reset demo data' : 'Reset data demo'}
+                  className="px-2.5 sm:px-3"
                 >
-                  {isEn ? 'Reset Data' : 'Reset Data'}
+                  <span className="hidden sm:inline">Reset</span>
                 </Button>
-                <Button size="sm" onClick={handleLogout}>
-                  {isEn ? 'Sign Up / Exit' : 'Daftar / Keluar'}
+                <Button size="sm" onClick={handleLogout} className="px-2.5 sm:px-3">
+                  <span className="sm:hidden">{isEn ? 'Sign Up' : 'Daftar'}</span>
+                  <span className="hidden sm:inline">
+                    {isEn ? 'Sign Up / Exit' : 'Daftar / Keluar'}
+                  </span>
                 </Button>
               </div>
             </div>
@@ -2335,72 +2344,80 @@ export default function DashboardClient({
             </div>
           )}
 
-          {/* Switcher Ruang Keuangan (#1 Semua Ruang, #2 Pribadi, #3 Grup via Pop-up List) */}
+          {/* Switcher Ruang Keuangan (#1 Semua, #2 Pribadi, #3 Grup) — adaptif 1 baris di semua gadget */}
           {(activeTab === 'overview' ||
             activeTab === 'saldo' ||
             activeTab === 'debts') && (() => {
             const activeGroup = kolega.groups.find((g) => g.id === activeScope);
             const isGroupScope = Boolean(activeGroup);
             return (
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-2 sm:p-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="hidden px-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)] sm:inline">
-                    {isEn ? 'Space:' : 'Ruang Keuangan:'}
+              <div className="mb-4 flex items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] px-2 py-1.5 shadow-[var(--shadow-sm)] sm:px-2.5 sm:py-2">
+                <div className="flex min-w-0 items-center gap-1">
+                  <span className="hidden px-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[var(--text-faint)] xl:inline">
+                    {isEn ? 'Space' : 'Ruang'}
                   </span>
 
-                  {/* #1 Semua Ruang — dengan sliding spring pill */}
+                  {/* #1 Semua Ruang */}
                   <button
                     type="button"
                     onClick={() => setActiveScope('all')}
                     aria-label={isEn ? 'All Spaces' : 'Semua Ruang'}
                     title={isEn ? 'All Spaces' : 'Semua Ruang'}
-                    className={`relative inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold whitespace-nowrap transition-colors ${
+                    className={`relative inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors sm:px-3 ${
                       activeScope === 'all'
                         ? 'text-[var(--brand-contrast)]'
-                        : 'bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                        : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     {activeScope === 'all' && (
                       <motion.span
                         layoutId="workspace-scope-pill"
                         transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-[var(--brand)] shadow-sm"
+                        className="absolute inset-0 rounded-xl bg-[var(--brand)] shadow-sm"
                         aria-hidden
                       />
                     )}
                     <Layers className="relative z-10 size-3.5 shrink-0" aria-hidden />
-                    <span className="relative z-10 hidden sm:inline">
-                      {isEn ? 'All Spaces' : 'Semua Ruang'}
+                    <span
+                      className={`relative z-10 ${
+                        activeScope === 'all' ? 'inline' : 'hidden sm:inline'
+                      }`}
+                    >
+                      {isEn ? 'All' : 'Semua'}
                     </span>
                   </button>
 
-                  {/* #2 Pribadi — dengan sliding spring pill */}
+                  {/* #2 Pribadi */}
                   <button
                     type="button"
                     onClick={() => setActiveScope('personal')}
                     aria-label={isEn ? 'Personal' : 'Pribadi'}
                     title={isEn ? 'Personal' : 'Pribadi'}
-                    className={`relative inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold whitespace-nowrap transition-colors ${
+                    className={`relative inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors sm:px-3 ${
                       activeScope === 'personal'
                         ? 'text-[var(--brand-contrast)]'
-                        : 'bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                        : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
                     }`}
                   >
                     {activeScope === 'personal' && (
                       <motion.span
                         layoutId="workspace-scope-pill"
                         transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                        className="absolute inset-0 rounded-lg bg-[var(--brand)] shadow-sm"
+                        className="absolute inset-0 rounded-xl bg-[var(--brand)] shadow-sm"
                         aria-hidden
                       />
                     )}
                     <User className="relative z-10 size-3.5 shrink-0" aria-hidden />
-                    <span className="relative z-10 hidden sm:inline">
+                    <span
+                      className={`relative z-10 ${
+                        activeScope === 'personal' ? 'inline' : 'hidden sm:inline'
+                      }`}
+                    >
                       {isEn ? 'Personal' : 'Pribadi'}
                     </span>
                   </button>
 
-                  {/* #3 Grup — popover dropdown tepat di bawah tombol agar rapi & hemat ruang */}
+                  {/* #3 Grup — popover dropdown adaptif */}
                   <div ref={groupPickerRef} className="relative">
                     <button
                       type="button"
@@ -2421,26 +2438,23 @@ export default function DashboardClient({
                             ? 'Groups'
                             : 'Grup'
                       }
-                      className={`relative inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold whitespace-nowrap transition-colors ${
+                      className={`relative inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[12px] font-semibold whitespace-nowrap transition-colors sm:px-3 ${
                         isGroupScope
                           ? 'text-[var(--brand-contrast)]'
-                          : 'bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                          : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
                       }`}
                     >
                       {isGroupScope && (
                         <motion.span
                           layoutId="workspace-scope-pill"
                           transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                          className="absolute inset-0 rounded-lg bg-[var(--brand)] shadow-sm"
+                          className="absolute inset-0 rounded-xl bg-[var(--brand)] shadow-sm"
                           aria-hidden
                         />
                       )}
                       <Building2 className="relative z-10 size-3.5 shrink-0" aria-hidden />
                       {activeGroup ? (
-                        <span className="relative z-10 max-w-[110px] truncate sm:max-w-none">
-                          <span className="hidden sm:inline">
-                            {isEn ? 'Group: ' : 'Grup: '}
-                          </span>
+                        <span className="relative z-10 max-w-[96px] truncate sm:max-w-[160px]">
                           {activeGroup.name}
                         </span>
                       ) : (
@@ -2450,17 +2464,17 @@ export default function DashboardClient({
                       )}
                       {kolega.groups.length > 0 && (
                         <span
-                          className={`relative z-10 rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                          className={`tnum relative z-10 rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
                             isGroupScope
                               ? 'bg-black/20 text-[var(--brand-contrast)]'
-                              : 'bg-[var(--surface-1)] text-[var(--text-muted)]'
+                              : 'bg-[var(--surface-2)] text-[var(--text-muted)]'
                           }`}
                         >
                           {kolega.groups.length}
                         </span>
                       )}
                       <ChevronDown
-                        className={`relative z-10 size-3.5 opacity-80 transition-transform duration-150 ${
+                        className={`relative z-10 size-3.5 opacity-75 transition-transform duration-150 ${
                           groupPickerOpen ? 'rotate-180' : ''
                         }`}
                         aria-hidden
@@ -2476,13 +2490,13 @@ export default function DashboardClient({
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: -4, scale: 0.97 }}
                           transition={{ duration: 0.14, ease: 'easeOut' }}
-                          className="absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-xl border border-[var(--line-strong)] bg-[var(--surface-1)] p-2 shadow-2xl"
+                          className="fixed inset-x-4 top-28 z-50 overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--surface-1)] p-2 shadow-[var(--shadow-lg)] sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-72"
                         >
                           <div className="mb-1.5 flex items-center justify-between px-2 pt-0.5">
                             <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                               {isEn ? 'Group Workspaces' : 'Daftar Ruang Grup'}
                             </span>
-                            <span className="text-[10px] text-[var(--text-faint)]">
+                            <span className="tnum text-[10px] text-[var(--text-faint)]">
                               {kolega.groups.length} {isEn ? 'groups' : 'grup'}
                             </span>
                           </div>
@@ -2514,25 +2528,23 @@ export default function DashboardClient({
                                       setActiveScope(g.id);
                                       setGroupPickerOpen(false);
                                     }}
-                                    className={`flex w-full items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
                                       selected
                                         ? 'bg-[var(--brand-soft)]/35 text-[var(--text)]'
                                         : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
                                     }`}
                                   >
                                     <div className="flex min-w-0 items-center gap-2">
-                                      <div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--surface-2)] text-[var(--brand)]">
+                                      <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--brand)]">
                                         <Building2 className="size-3.5" aria-hidden />
                                       </div>
                                       <div className="min-w-0">
                                         <p className="truncate text-[12px] font-semibold">
                                           {g.name}
                                         </p>
-                                        <p className="text-[10px] text-[var(--text-muted)]">
-                                          {g.members.length}{' '}
-                                          {isEn ? 'members' : 'anggota'} · {txCount}{' '}
-                                          {isEn ? 'tx' : 'transaksi'} · {debtCount}{' '}
-                                          {isEn ? 'loans' : 'pinjaman'}
+                                        <p className="tnum text-[10px] text-[var(--text-muted)]">
+                                          {g.members.length} {isEn ? 'mbr' : 'org'} · {txCount} tx · {debtCount}{' '}
+                                          {isEn ? 'loan' : 'pinj.'}
                                         </p>
                                       </div>
                                     </div>
@@ -2556,12 +2568,12 @@ export default function DashboardClient({
                                 setSosialSub('kolega');
                                 navigate('social');
                               }}
-                              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--surface-2)] px-3 py-1.5 text-[11px] font-semibold text-[var(--brand)] transition hover:bg-[var(--surface-3)]"
+                              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--surface-2)] px-3 py-2 text-[11px] font-semibold text-[var(--brand)] transition hover:bg-[var(--surface-3)]"
                             >
                               <Plus className="size-3.5" aria-hidden />
                               {isEn
                                 ? 'Manage / Create Groups'
-                                : 'Kelola / Buat Grup di Sosial'}
+                                : 'Kelola / Buat Grup'}
                             </button>
                           </div>
                         </motion.div>
@@ -2570,11 +2582,27 @@ export default function DashboardClient({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 px-2 text-[11px] text-[var(--text-muted)]">
-                  <span>
-                    {scopedTransactions.length}{' '}
-                    {isEn ? 'transactions' : 'transaksi'} · {activeDebts.length}{' '}
-                    {isEn ? 'active loans' : 'pinjaman aktif'}
+                {/* Indikator ringkas berbasis ikon — selalu 1 baris rapi di HP maupun desktop */}
+                <div className="flex shrink-0 items-center gap-1.5 pr-1 text-[11px] text-[var(--text-muted)]">
+                  <span
+                    title={`${scopedTransactions.length.toLocaleString('id-ID')} ${isEn ? 'transactions' : 'transaksi'}`}
+                    className="tnum inline-flex items-center gap-1 rounded-lg bg-[var(--surface-2)] px-2 py-1 font-medium"
+                  >
+                    <ArrowLeftRight className="size-3 text-[var(--brand)]" aria-hidden />
+                    <span>{scopedTransactions.length.toLocaleString('id-ID')}</span>
+                    <span className="hidden md:inline text-[var(--text-faint)]">
+                      {isEn ? 'tx' : 'transaksi'}
+                    </span>
+                  </span>
+                  <span
+                    title={`${activeDebts.length} ${isEn ? 'active loans' : 'pinjaman aktif'}`}
+                    className="tnum inline-flex items-center gap-1 rounded-lg bg-[var(--surface-2)] px-2 py-1 font-medium"
+                  >
+                    <Landmark className="size-3 text-[var(--due)]" aria-hidden />
+                    <span>{activeDebts.length}</span>
+                    <span className="hidden md:inline text-[var(--text-faint)]">
+                      {isEn ? 'loans' : 'pinjaman'}
+                    </span>
                   </span>
                   {isGroupScope && (
                     <button
@@ -2583,9 +2611,9 @@ export default function DashboardClient({
                         setSosialSub('kolega');
                         navigate('social');
                       }}
-                      className="font-semibold text-[var(--brand)] hover:underline"
+                      className="hidden items-center rounded-lg bg-[var(--brand-soft)] px-2 py-1 font-semibold text-[var(--brand)] transition hover:opacity-90 sm:inline-flex"
                     >
-                      {isEn ? 'Open in Social →' : 'Buka di Sosial →'}
+                      {isEn ? 'Social →' : 'Sosial →'}
                     </button>
                   )}
                 </div>

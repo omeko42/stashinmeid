@@ -112,7 +112,7 @@ export function AssetsTab({ assets }: { assets: ReturnType<typeof useAssets> }) 
       </div>
 
       {/* Hero total + mata uang utama */}
-      <section className="rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-5">
+      <section className="hero-surface rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-1.5">
@@ -173,7 +173,7 @@ export function AssetsTab({ assets }: { assets: ReturnType<typeof useAssets> }) 
       </section>
 
       {/* Daftar dompet */}
-      <section className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface-1)]">
+      <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-1)]">
         {assets.loading ? (
           <BrandLoader size="sm" showSkeleton skeletonRows={3} />
         ) : assets.accounts.length === 0 ? (

@@ -211,21 +211,31 @@ export function OverviewTab({
             </div>
 
             {/* Rincian ringkas Tunai vs Non-Tunai + Tingkat Tabung */}
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
               {hasAssetTotals && assetTotals ? (
                 <>
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-2)]/70 px-2 py-0.5">
-                    <Banknote className="size-3 text-[var(--brand)]" aria-hidden />
-                    <span>{tOverview('assetPhysical')}</span>
+                  <span
+                    title={tOverview('assetPhysical')}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)]/75 px-2 py-1"
+                  >
+                    <Banknote className="size-3.5 shrink-0 text-[var(--due)]" aria-hidden />
+                    <span className="hidden xs:inline sm:inline">
+                      {isEn ? 'Cash' : 'Tunai'}
+                    </span>
                     <Amount
                       value={formatRp(assetTotals.physical)}
                       size="sm"
                       className="text-[11px]"
                     />
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface-2)]/70 px-2 py-0.5">
-                    <CreditCard className="size-3 text-[var(--info)]" aria-hidden />
-                    <span>{tOverview('assetNonPhysical')}</span>
+                  <span
+                    title={tOverview('assetNonPhysical')}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)]/75 px-2 py-1"
+                  >
+                    <CreditCard className="size-3.5 shrink-0 text-[var(--info)]" aria-hidden />
+                    <span className="hidden xs:inline sm:inline">
+                      {isEn ? 'Digital' : 'Non-Tunai'}
+                    </span>
                     <Amount
                       value={formatRp(assetTotals.nonPhysical)}
                       size="sm"
@@ -237,8 +247,12 @@ export function OverviewTab({
                 <span>{tOverview('balanceHint')}</span>
               )}
 
-              <span className="inline-flex items-center gap-1 rounded-md bg-[var(--brand-soft)] px-2 py-0.5 font-semibold text-[var(--brand)]">
-                <span>{tOverview('savingsRate')}</span>
+              <span
+                title={tOverview('savingsRate')}
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--brand-soft)] px-2 py-1 font-semibold text-[var(--brand)]"
+              >
+                <span className="hidden sm:inline">{tOverview('savingsRate')}</span>
+                <span className="sm:hidden">{isEn ? 'Save' : 'Tabung'}</span>
                 <span className="tnum">{periodStats.savingsRate}%</span>
               </span>
             </div>
@@ -249,68 +263,70 @@ export function OverviewTab({
             type="button"
             onClick={() => setFilterOpen((v) => !v)}
             title={isEn ? 'Change period filter' : 'Ubah filter periode'}
-            className="group flex w-fit items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)]/75 px-3 py-2 text-left transition-all duration-150 hover:border-[var(--brand)] hover:bg-[var(--surface-2)]"
+            className="group flex w-full items-center justify-between gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-2)]/75 px-3 py-2 text-left transition-all duration-150 hover:border-[var(--brand)] hover:bg-[var(--surface-2)] sm:w-fit sm:justify-start"
           >
-            <span
-              className={cn(
-                'flex size-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105',
-                periodStats.net >= 0
-                  ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
-                  : 'bg-[var(--out-soft)] text-[var(--out)]'
-              )}
-            >
-              {periodStats.net >= 0 ? (
-                <TrendingUp className="size-4" aria-hidden />
-              ) : (
-                <TrendingDown className="size-4" aria-hidden />
-              )}
-            </span>
-            <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
-                {isEn ? 'Net Flow' : 'Arus Bersih'} · {activePeriodLabel}
-              </p>
-              <div className="mt-0.5">
-                <Amount
-                  value={`${periodStats.net >= 0 ? '+' : '-'}${formatRp(
-                    Math.abs(periodStats.net)
-                  )}`}
-                  tone={periodStats.net >= 0 ? 'brand' : 'out'}
-                  size="sm"
-                />
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span
+                className={cn(
+                  'flex size-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105',
+                  periodStats.net >= 0
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand)]'
+                    : 'bg-[var(--out-soft)] text-[var(--out)]'
+                )}
+              >
+                {periodStats.net >= 0 ? (
+                  <TrendingUp className="size-4" aria-hidden />
+                ) : (
+                  <TrendingDown className="size-4" aria-hidden />
+                )}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+                  {isEn ? 'Net' : 'Bersih'} · {activePeriodLabel}
+                </p>
+                <div className="mt-0.5">
+                  <Amount
+                    value={`${periodStats.net >= 0 ? '+' : '-'}${formatRp(
+                      Math.abs(periodStats.net)
+                    )}`}
+                    tone={periodStats.net >= 0 ? 'brand' : 'out'}
+                    size="sm"
+                  />
+                </div>
               </div>
             </div>
           </button>
         </div>
 
-        {/* Debit / kredit mengikuti filter periode aktif + rasio visual Masuk vs Keluar */}
-        <div className="mt-5 border-t border-[var(--line)] pt-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-[var(--line)]">
-            <div className="sm:pr-5">
+        {/* Debit / kredit 2 kolom sejajar di semua gadget + rasio visual Masuk vs Keluar */}
+        <div className="mt-4 border-t border-[var(--line)] pt-4">
+          <div className="grid grid-cols-2 divide-x divide-[var(--line)]">
+            <div className="min-w-0 pr-3 sm:pr-5">
               <div className="flex items-center gap-1.5">
-                <span className="flex size-5 items-center justify-center rounded-md bg-[var(--brand-soft)] text-[var(--brand)]">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[var(--brand-soft)] text-[var(--brand)]">
                   <ArrowDownRight className="size-3.5" aria-hidden />
                 </span>
-                <Label>{tOverview('inflow')}</Label>
-                <span className="text-[10px] font-medium text-[var(--text-faint)]">
+                <Label className="truncate">{tOverview('inflow')}</Label>
+                <span className="hidden truncate text-[10px] font-medium text-[var(--text-faint)] sm:inline">
                   · {activePeriodLabel}
                 </span>
               </div>
-              <div className="mt-1.5">
+              <div className="mt-1.5 truncate">
                 <Amount value={formatRp(periodStats.inflow)} tone="brand" size="lg" />
               </div>
             </div>
 
-            <div className="sm:pl-5">
+            <div className="min-w-0 pl-3 sm:pl-5">
               <div className="flex items-center gap-1.5">
-                <span className="flex size-5 items-center justify-center rounded-md bg-[var(--out-soft)] text-[var(--out)]">
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[var(--out-soft)] text-[var(--out)]">
                   <ArrowUpRight className="size-3.5" aria-hidden />
                 </span>
-                <Label>{tOverview('outflow')}</Label>
-                <span className="text-[10px] font-medium text-[var(--text-faint)]">
+                <Label className="truncate">{tOverview('outflow')}</Label>
+                <span className="hidden truncate text-[10px] font-medium text-[var(--text-faint)] sm:inline">
                   · {activePeriodLabel}
                 </span>
               </div>
-              <div className="mt-1.5">
+              <div className="mt-1.5 truncate">
                 <Amount value={formatRp(periodStats.outflow)} tone="out" size="lg" />
               </div>
             </div>
@@ -325,13 +341,13 @@ export function OverviewTab({
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${periodStats.inflowShare}%` }}
-                transition={{ duration: 0.55, ease: EASE_OUT }}
+                transition={{ duration: 0.45, ease: EASE_OUT }}
                 className="h-full bg-[var(--brand)]"
               />
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${100 - periodStats.inflowShare}%` }}
-                transition={{ duration: 0.55, ease: EASE_OUT }}
+                transition={{ duration: 0.45, ease: EASE_OUT }}
                 className="h-full bg-[var(--out)]"
               />
             </div>
@@ -339,11 +355,11 @@ export function OverviewTab({
         </div>
       </motion.section>
 
-      {/* Tren + komposisi pinjaman (tinggi seimbang sejajar) */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {/* Tren + komposisi pinjaman (2+1 mulai xl agar tidak pernah sempit di 1024px / zoom) */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <motion.section
           {...cardMotion(0.06)}
-          className="card-interactive flex flex-col rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4 lg:col-span-2"
+          className="card-interactive flex flex-col rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-4 sm:p-5 xl:col-span-2"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="min-w-0">
@@ -427,7 +443,7 @@ export function OverviewTab({
 
         <motion.section
           {...cardMotion(0.11)}
-          className="card-interactive flex flex-col justify-between rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4"
+          className="card-interactive flex flex-col justify-between rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-4 sm:p-5"
         >
           <div>
             <SectionTitle

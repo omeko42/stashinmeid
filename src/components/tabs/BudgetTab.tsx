@@ -252,10 +252,10 @@ export function BudgetTab({
       {canEdit && (
         <form
           onSubmit={handleSave}
-          className="space-y-3 rounded-xl border border-[var(--line)] bg-[var(--surface-1)] p-4"
+          className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-4"
         >
-          {/* 1 Baris Ringkas: Kategori | Qty | Satuan (Dropdown ∨) | Harga/Satuan | Total Pagu | Atur pagu */}
-          <div className="flex flex-col gap-2.5 lg:flex-row lg:items-end">
+          {/* 1 Baris Ringkas di xl+: Kategori | Qty | Satuan (Dropdown ∨) | Harga/Satuan | Total Pagu | Atur pagu */}
+          <div className="flex flex-col gap-2.5 xl:flex-row xl:items-end">
             <div className="min-w-0 flex-[1.6]">
               <label
                 htmlFor="budget-category"
@@ -292,8 +292,8 @@ export function BudgetTab({
               </datalist>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:flex lg:items-end lg:gap-2">
-              <div className="lg:w-20">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:flex xl:items-end xl:gap-2">
+              <div className="xl:w-20">
                 <label
                   htmlFor="budget-qty"
                   className="mb-1 block text-[11px] font-semibold text-[var(--text-muted)]"
@@ -314,7 +314,7 @@ export function BudgetTab({
               </div>
 
               {/* Combobox Satuan: ketik bebas ATAU klik ∨ buka list satuan SBM & custom */}
-              <div ref={unitRef} className="relative lg:w-28">
+              <div ref={unitRef} className="relative xl:w-28">
                 <label
                   htmlFor="budget-unit"
                   className="mb-1 block text-[11px] font-semibold text-[var(--text-muted)]"
@@ -392,7 +392,7 @@ export function BudgetTab({
                 )}
               </div>
 
-              <div className="lg:w-32">
+              <div className="xl:w-32">
                 <label
                   htmlFor="budget-unit-price"
                   className="mb-1 block truncate text-[11px] font-semibold text-[var(--text-muted)]"
@@ -411,7 +411,7 @@ export function BudgetTab({
                 />
               </div>
 
-              <div className="lg:w-36">
+              <div className="xl:w-36">
                 <label
                   htmlFor="budget-amount"
                   className="mb-1 block truncate text-[11px] font-semibold text-[var(--text-muted)]"

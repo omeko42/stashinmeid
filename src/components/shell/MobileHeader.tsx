@@ -47,15 +47,15 @@ export function MobileHeader({
   const tNav = useTranslations('nav');
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--line)] bg-[var(--surface-1)] pt-[env(safe-area-inset-top)] [backface-visibility:hidden] [transform:translate3d(0,0,0)] lg:hidden">
-      <div className="flex h-14 items-center justify-between gap-2 px-3">
-        <div className="flex min-w-0 items-center gap-2">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--line)] bg-[var(--surface-1)] pt-[env(safe-area-inset-top)] shadow-[var(--shadow-sm)] [backface-visibility:hidden] [transform:translate3d(0,0,0)] lg:hidden">
+      <div className="flex h-14 items-center justify-between gap-2 px-3.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <BrandLogo size={28} />
           <div className="min-w-0">
-            <h1 className="text-[13px] font-bold leading-none tracking-tight">
+            <h1 className="text-[14px] font-bold leading-none tracking-[-0.02em] text-[var(--text)]">
               StashinMe
             </h1>
-            <span className="mt-0.5 block truncate text-[10px] text-[var(--text-muted)]">
+            <span className="mt-0.5 block truncate text-[10.5px] font-medium text-[var(--text-muted)]">
               {profileClient}
             </span>
           </div>

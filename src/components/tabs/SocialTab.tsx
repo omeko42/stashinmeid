@@ -521,6 +521,35 @@ export function SocialTab({
             Kolega, obrolan cepat, feed, dan berita pasar.
           </p>
         </div>
+
+        {/* Sub-navigasi pill horizontal di mobile & tablet (< lg) agar BottomNav tetap stabil 5 slot */}
+        <div
+          role="tablist"
+          aria-label="Sub-menu Sosial"
+          className="no-scrollbar mt-1 flex gap-1 overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--surface-1)] p-1 lg:hidden"
+        >
+          {navItems.map((item) => {
+            const active = sub === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onSubChange(item.id)}
+                className={cn(
+                  'inline-flex shrink-0 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors',
+                  active
+                    ? 'bg-[var(--brand)] text-[var(--brand-contrast)] shadow-xs'
+                    : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
+                )}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* =====================================================================
