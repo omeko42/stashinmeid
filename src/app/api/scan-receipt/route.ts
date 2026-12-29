@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 import { verifySuperadminToken } from '@/lib/jwt';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { checkRateLimit, clientIp, rateLimitHeaders } from '@/lib/rateLimit';
@@ -192,20 +192,23 @@ export async function POST(req: NextRequest) {
 
     const today = new Date().toISOString().split('T')[0];
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: [
+    // Gunakan Interactions API (v1) dengan model aktif `gemini-helium`
+    // serta `store: false` agar gambar struk tidak disimpan di server AI (selaras prinsip minimisasi data UU PDP).
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      store: false,
+      generation_config: {
+        thinking_level: 'minimal',
+      },
+      input: [
         {
-          role: 'user',
-          parts: [
-            {
-              inlineData: {
-                mimeType,
-                data: base64Data,
-              },
-            },
-            {
-              text: `Kamu adalah asisten pencatat keuangan pribadi di Indonesia.
+          type: 'image',
+          data: base64Data,
+          mime_type: mimeType,
+        },
+        {
+          type: 'text',
+          text: `Kamu adalah asisten pencatat keuangan pribadi di Indonesia.
 Baca gambar struk belanja, invoice, atau screenshot bukti transfer (QRIS, BCA, Mandiri, BRI, GoPay, ShopeePay, dll) ini.
 Ekstrak informasi berikut dalam format JSON:
 - type: "inflow" jika uang masuk (transfer masuk, gaji, refund, terima dana), atau "outflow" jika uang keluar (belanja, bayar tagihan, transfer keluar, makan, cicilan). Default "outflow" jika ragu.
@@ -213,27 +216,26 @@ Ekstrak informasi berikut dalam format JSON:
 - category: pilih satu kategori singkat yang paling cocok, misal: "Makan & Minum", "Belanja", "Transport", "Tagihan & Cicilan", "Gaji", "Transfer", "Lainnya".
 - description: ringkasan singkat nama merchant/toko/pengirim/keperluan (maksimal 60 karakter).
 - transaction_date: tanggal transaksi format YYYY-MM-DD. Jika tidak terlihat di gambar, gunakan "${today}".`,
-            },
-          ],
         },
       ],
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
           properties: {
-            type: { type: Type.STRING, enum: ['inflow', 'outflow'] },
-            amount: { type: Type.NUMBER },
-            category: { type: Type.STRING },
-            description: { type: Type.STRING },
-            transaction_date: { type: Type.STRING },
+            type: { type: 'string', enum: ['inflow', 'outflow'] },
+            amount: { type: 'number' },
+            category: { type: 'string' },
+            description: { type: 'string' },
+            transaction_date: { type: 'string' },
           },
           required: ['type', 'amount', 'category', 'description', 'transaction_date'],
         },
       },
     });
 
-    const text = response.text;
+    const text = interaction.output_text;
     if (!text) {
       return NextResponse.json(
         { error: 'AI tidak mengembalikan hasil.' },

@@ -964,6 +964,48 @@ export default function DashboardClient({
     });
   };
 
+  const triggerAiReceiptScan = async () => {
+    const consentKey = 'stashinme_ai_pdp_consent_v1';
+    let alreadyConsented = false;
+    try {
+      alreadyConsented =
+        typeof window !== 'undefined' &&
+        Boolean(window.localStorage.getItem(consentKey));
+    } catch {
+      alreadyConsented = false;
+    }
+
+    if (alreadyConsented) {
+      fileInputRef.current?.click();
+      return;
+    }
+
+    const ok = await confirm({
+      title: isEn
+        ? 'AI Receipt Processing Consent (UU PDP)'
+        : 'Persetujuan Pindai Struk AI (UU PDP)',
+      description: isEn
+        ? 'Your receipt photo is compressed on your device and sent transiently to Google Gemini AI (store: false, not retained on AI servers) solely to extract transaction fields under our Privacy Policy & UU PDP.'
+        : 'Foto struk dikompresi di perangkat Anda lalu dikirim sementara ke Google Gemini AI (store: false, tanpa disimpan di server AI) khusus untuk membaca nominal, kategori, dan tanggal sesuai Kebijakan Privasi & UU PDP.',
+      confirmLabel: isEn ? 'Agree & Pick Receipt' : 'Setuju & Pilih Struk',
+      cancelLabel: isEn ? 'Cancel' : 'Batal',
+      audit: {
+        action: 'Persetujuan Pindai Struk AI (UU PDP)',
+        category: 'settings',
+        detail:
+          'Pengguna menyetujui pemrosesan gambar struk sementara via Google Gemini API (store: false)',
+      },
+    });
+    if (!ok) return;
+
+    try {
+      window.localStorage.setItem(consentKey, new Date().toISOString());
+    } catch {
+      // Abaikan bila localStorage tidak tersedia
+    }
+    fileInputRef.current?.click();
+  };
+
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -2218,7 +2260,7 @@ export default function DashboardClient({
             id: 'scan',
             label: t('settings.data.scan'),
             group: 'action' as const,
-            onSelect: () => fileInputRef.current?.click(),
+            onSelect: () => void triggerAiReceiptScan(),
           },
           {
             id: 'quick-add',
@@ -2276,7 +2318,7 @@ export default function DashboardClient({
         onOpenSecurity={openSecurityPage}
         onOpenSettings={() => navigate('settings')}
         onUsers={() => navigate('users')}
-        onScan={() => fileInputRef.current?.click()}
+        onScan={() => void triggerAiReceiptScan()}
         onImport={() => csvInputRef.current?.click()}
         onExportPdf={handleExportPdf}
         onExportWord={handleExportWord}
@@ -2788,7 +2830,7 @@ export default function DashboardClient({
                   scanning={scanning}
                   hasTransactions={transactions.length > 0}
                   hasDebts={debts.length > 0}
-                  onScan={() => fileInputRef.current?.click()}
+                  onScan={() => void triggerAiReceiptScan()}
                   onImport={() => csvInputRef.current?.click()}
                   onExportCsv={handleExportCsv}
                   onExportPdf={handleExportPdf}
@@ -3005,7 +3047,7 @@ export default function DashboardClient({
                   }
                   setShowQuickAdd(true);
                 } else if (choice.id === 'scan') {
-                  fileInputRef.current?.click();
+                  void triggerAiReceiptScan();
                 } else if (choice.id === 'budget') {
                   setSaldoSub('budget');
                   navigate('saldo');
@@ -3199,7 +3241,7 @@ export default function DashboardClient({
                     disabled={scanning}
                     onClick={() => {
                       setFabOpen(false);
-                      fileInputRef.current?.click();
+                      void triggerAiReceiptScan();
                     }}
                     className="mt-1 flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-[13px] font-semibold text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] disabled:opacity-60"
                   >

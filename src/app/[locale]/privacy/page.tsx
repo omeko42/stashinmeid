@@ -68,29 +68,38 @@ export default async function PrivacyPolicyPage({
           ],
         },
         {
-          title: '4. Keeping Your Records Private',
+          title: '4. AI Receipt Scanning (Google Gemini)',
           body: [
-            'Your financial notes belong strictly to you. Personal records are private to your account, and group records are only visible to colleagues you explicitly invite and approve.',
-            'We protect your data during transfer and storage using industry-standard security practices and never sell or rent your personal information to third parties.',
+            'AI receipt scanning is completely optional and only runs when you explicitly choose a receipt image and give your consent. Before upload, images are compressed in your browser to minimize data size.',
+            'Receipt images are sent transiently to the Google Gemini API with server-side interaction storage disabled (store: false) solely to extract transaction fields (amount, date, category, and merchant summary). Your receipts are never sold or used for advertising.',
+            'When saved under your plan quota, compressed receipt files are stored privately inside encrypted cloud storage accessible only to your authenticated account.',
           ],
         },
         {
-          title: '5. Preferences & Cookies',
+          title: '5. Keeping Your Records Private & Data Processors',
           body: [
-            'We use essential browser storage to keep you signed in and remember your chosen language, display theme, and primary currency. We do not use third-party advertising trackers.',
+            'Your financial notes belong strictly to you. Personal records are private to your account (enforced by Row-Level Security), and group records are only visible to colleagues you explicitly invite and approve.',
+            'To operate StashinMe reliably, we use trusted infrastructure sub-processors — Vercel (web hosting), Supabase (encrypted PostgreSQL database, authentication, and private storage), Google Gemini API (optional AI receipt extraction), and Midtrans/PayPal (voluntary paid plan checkouts) — which may involve cross-border data processing under equivalent technical safeguards.',
           ],
         },
         {
-          title: '6. Export & Deleting Your Account',
+          title: '6. Indonesian PDP Law (UU No. 27/2022) & Your Rights',
           body: [
-            'You can export your records or permanently delete your account at any time from the Settings menu inside StashinMe.',
-            'If you prefer manual assistance, send a request from your registered email to support@stashinme.biz.id and we will complete it within 7 business days.',
+            'Under Indonesia’s Personal Data Protection Law (UU No. 27 Tahun 2022 / UU PDP) and its implementing regulations, personal financial records are classified as Specific Personal Data and are processed strictly on the basis of your explicit consent and contractual service delivery.',
+            'You have the full right to access and export your records (PDF, Excel, Word, CSV, or full account JSON), rectify inaccurate entries, withdraw consent (including opting out of optional AI features at any time), and permanently erase your account and data directly from Settings.',
+            'If a personal data security incident ever occurs, StashinMe will notify affected users and relevant authorities within 3×24 hours in accordance with UU PDP obligations. For data protection inquiries or manual requests, contact support@stashinme.biz.id (handled within 3–7 business days).',
           ],
         },
         {
-          title: '7. Updates to This Policy',
+          title: '7. Preferences & Cookies',
           body: [
-            'We may update this Privacy Policy from time to time as StashinMe evolves. When we do, we will update the date at the top of this page.',
+            'We use essential browser storage to keep you signed in and remember your chosen language, display theme, primary currency, and AI consent preference. We do not use third-party advertising trackers.',
+          ],
+        },
+        {
+          title: '8. Updates to This Policy',
+          body: [
+            'We may update this Privacy Policy from time to time as StashinMe and applicable regulations evolve. When we do, we will update the date at the top of this page.',
           ],
         },
       ]
@@ -117,29 +126,38 @@ export default async function PrivacyPolicyPage({
           ],
         },
         {
-          title: '4. Menjaga Kerahasiaan Catatan Anda',
+          title: '4. Pemrosesan Struk dengan AI (Google Gemini)',
           body: [
-            'Seluruh catatan keuangan Anda sepenuhnya milik Anda. Catatan pribadi hanya dapat dilihat oleh Anda sendiri, sedangkan catatan grup hanya dapat diakses oleh kolega yang Anda undang dan setujui.',
-            'Kami melindungi data Anda dengan standar keamanan yang baik selama pengiriman maupun penyimpanan, dan tidak pernah menjual atau menyewakan data pribadi Anda kepada pihak lain.',
+            'Fitur pindai struk AI bersifat opsional dan hanya berjalan saat Anda memilih gambar struk serta memberikan persetujuan eksplisit. Sebelum diunggah, gambar dikompresi langsung di browser perangkat Anda untuk meminimalkan ukuran data.',
+            'Gambar struk dikirim sementara ke Google Gemini API dengan penyimpanan interaksi sisi server dinonaktifkan (store: false) semata-mata untuk mengekstrak nominal, tanggal, kategori, dan ringkasan transaksi. Foto struk Anda tidak pernah dijual atau dipakai untuk iklan.',
+            'Jika disimpan sesuai kuota paket Anda, arsip struk terkompresi disimpan pada penyimpanan privat terenkripsi yang hanya dapat diakses oleh akun Anda.',
           ],
         },
         {
-          title: '5. Preferensi & Cookie',
+          title: '5. Kerahasiaan Catatan & Pemroses Data',
           body: [
-            'Kami hanya menyimpan informasi penting di browser agar Anda tetap masuk ke akun serta mengingat pilihan bahasa, tema tampilan, dan mata uang utama Anda. Kami tidak memasang pelacak iklan pihak ketiga.',
+            'Seluruh catatan keuangan Anda sepenuhnya milik Anda. Catatan pribadi terisolasi ketat pada akun Anda (melalui Row-Level Security), sedangkan catatan grup hanya dapat diakses oleh kolega yang Anda undang dan setujui.',
+            'Untuk mengoperasikan StashinMe secara andal, kami bekerja sama dengan penyedia infrastruktur terpercaya — Vercel (hosting aplikasi), Supabase (basis data PostgreSQL terenkripsi, autentikasi, dan penyimpanan privat), Google Gemini API (ekstraksi struk AI opsional), serta Midtrans/PayPal (pembayaran paket berbayar sukarela) — yang dapat melibatkan pemrosesan lintas batas negara dengan standar perlindungan keamanan setara.',
           ],
         },
         {
-          title: '6. Ekspor Data & Penghapusan Akun',
+          title: '6. Kepatuhan UU PDP (UU No. 27 Tahun 2022) & Hak Subjek Data',
           body: [
-            'Anda dapat mengekspor seluruh catatan atau menghapus akun secara permanen kapan saja langsung dari menu Pengaturan di dalam StashinMe.',
-            'Jika membutuhkan bantuan manual, kirimkan permintaan dari alamat email terdaftar Anda ke support@stashinme.biz.id dan kami akan memprosesnya maksimal dalam 7 hari kerja.',
+            'Sesuai Undang-Undang Pelindungan Data Pribadi (UU No. 27 Tahun 2022 / UU PDP) beserta peraturan pelaksananya, data keuangan pribadi termasuk Data Pribadi yang Bersifat Spesifik dan diproses secara sah semata-mata berdasarkan persetujuan eksplisit Anda serta pemenuhan layanan aplikasi.',
+            'Anda memiliki hak penuh atas data Anda: hak mengakses dan mengekspor salinan data (PDF E-Statement, Excel, Word, CSV, maupun JSON akun), hak memperbaiki data yang tidak akurat, hak menarik kembali persetujuan (termasuk tidak menggunakan fitur AI kapan saja), serta hak menghapus akun dan seluruh data secara permanen langsung dari menu Pengaturan.',
+            'Apabila terjadi insiden kegagalan pelindungan data pribadi, StashinMe berkomitmen menyampaikan pemberitahuan tertulis kepada pengguna terdampak dan otoritas berwenang paling lambat 3×24 jam sesuai ketentuan UU PDP. Untuk pertanyaan pelindungan data atau permintaan manual, hubungi support@stashinme.biz.id (diproses maksimal 3–7 hari kerja).',
           ],
         },
         {
-          title: '7. Perubahan Kebijakan',
+          title: '7. Preferensi & Cookie',
           body: [
-            'Kebijakan Privasi ini dapat diperbarui sewaktu-waktu seiring perkembangan layanan StashinMe. Setiap pembaruan akan ditandai dengan perubahan tanggal di bagian atas halaman ini.',
+            'Kami hanya menyimpan informasi penting di browser agar Anda tetap masuk ke akun serta mengingat pilihan bahasa, tema tampilan, mata uang utama, dan status persetujuan pemindaian AI Anda. Kami tidak memasang pelacak iklan pihak ketiga.',
+          ],
+        },
+        {
+          title: '8. Perubahan Kebijakan',
+          body: [
+            'Kebijakan Privasi ini dapat diperbarui sewaktu-waktu seiring perkembangan layanan StashinMe maupun peraturan perundang-undangan yang berlaku. Setiap pembaruan akan ditandai dengan perubahan tanggal di bagian atas halaman ini.',
           ],
         },
       ];
@@ -151,8 +169,8 @@ export default async function PrivacyPolicyPage({
       title={isEn ? 'Privacy Policy' : 'Kebijakan Privasi'}
       updatedLabel={
         isEn
-          ? 'Last updated: November 22, 2026 · stashinme.biz.id'
-          : 'Terakhir diperbarui: 22 November 2026 · stashinme.biz.id'
+          ? 'Last updated: December 29, 2026 · stashinme.biz.id'
+          : 'Terakhir diperbarui: 29 Desember 2026 · stashinme.biz.id'
       }
       intro={
         isEn

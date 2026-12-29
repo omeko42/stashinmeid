@@ -55,7 +55,8 @@ export default async function TermsOfServicePage({
         {
           title: '2. What StashinMe Provides',
           body: [
-            'StashinMe helps you track personal and shared finances, manage wallets across currencies, set budgets, scan receipts, and collaborate with colleagues in group workspaces.',
+            'StashinMe helps you track personal and shared finances, manage wallets across currencies, set budgets, scan receipts with optional AI assistance, and collaborate with colleagues in group workspaces.',
+            'Optional AI receipt scanning extracts draft transaction fields using Google Gemini API in accordance with our Privacy Policy (including Indonesian PDP Law / UU No. 27/2022 disclosures). Because AI extraction may occasionally misread blurred text, you must review and verify extracted details before saving.',
             'StashinMe is a record-keeping and budgeting tool. We are not a bank, investment advisor, tax consultant, or financial custodian.',
           ],
         },
@@ -108,7 +109,8 @@ export default async function TermsOfServicePage({
         {
           title: '2. Layanan yang Kami Sediakan',
           body: [
-            'StashinMe membantu Anda mencatat keuangan pribadi maupun bersama, mengelola dompet lintas mata uang, mengatur anggaran, memindai struk belanja, serta berkolaborasi dalam grup bersama kolega.',
+            'StashinMe membantu Anda mencatat keuangan pribadi maupun bersama, mengelola dompet lintas mata uang, mengatur anggaran, memindai struk belanja dengan bantuan AI opsional, serta berkolaborasi dalam grup bersama kolega.',
+            'Fitur pindai struk AI bersifat opsional dan mengekstrak draf transaksi menggunakan Google Gemini API sesuai Kebijakan Privasi kami (termasuk ketentuan UU PDP / UU No. 27 Tahun 2022). Karena pembacaan AI dapat keliru pada gambar buram, Anda wajib memeriksa kembali hasil ekstraksi sebelum menyimpannya.',
             'StashinMe adalah alat bantu pencatatan dan perencanaan keuangan. Kami bukan bank, penasihat investasi, konsultan pajak, maupun lembaga penyimpan dana.',
           ],
         },
@@ -159,8 +161,8 @@ export default async function TermsOfServicePage({
       title={isEn ? 'Terms of Service' : 'Syarat & Ketentuan'}
       updatedLabel={
         isEn
-          ? 'Last updated: November 22, 2026 · stashinme.biz.id'
-          : 'Terakhir diperbarui: 22 November 2026 · stashinme.biz.id'
+          ? 'Last updated: December 29, 2026 · stashinme.biz.id'
+          : 'Terakhir diperbarui: 29 Desember 2026 · stashinme.biz.id'
       }
       intro={
         isEn
